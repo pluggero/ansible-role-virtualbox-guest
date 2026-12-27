@@ -9,23 +9,30 @@
     {
       "matchManagers": ["github-actions", "pip_requirements"],
       "automerge": true,
-      "automergeType": "pr"
+      "automergeType": "pr",
+      "minimumReleaseAge": "7 days"
     },
     {
       "matchManagers": ["custom.regex"],
       "matchDepNames": ["python/cpython"],
       "automerge": true,
-      "automergeType": "pr"
+      "automergeType": "pr",
+      "minimumReleaseAge": "7 days"
     },
     {
       "matchManagers": ["custom.regex", "ansible-galaxy"],
       "automerge": false
     },
     {
+      "matchDatasources": ["github-runners"],
+      "automerge": false
+    },
+    {
       "matchManagers": ["custom.regex"],
       "matchDepNames": ["/^pluggero\\/vagrant-.*-ansible$/"],
       "automerge": true,
-      "automergeType": "pr"
+      "automergeType": "pr",
+      "minimumReleaseAge": "7 days"
     }
   ],
   "enabledManagers": [
@@ -35,14 +42,22 @@
     "ansible-galaxy"
   ],
   "assignees": ["pluggero"],
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": null,
+    "automerge": false,
+    "labels": ["security"]
+  },
   "customManagers": [
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/^defaults/main\\.yml$/"
+        "/^defaults/main\\.yml$/",
+        "/^meta/argument_specs\\.yml$/"
       ],
       "matchStrings": [
-        "virtualbox_guest_virtualbox_version:\\s+\"(?<currentValue>[\\d\\.]+)\""
+        "virtualbox_guest_virtualbox_version:\\s+\"(?<currentValue>[\\d\\.]+)\"",
+        "virtualbox_guest_virtualbox_version:\\s*\\n\\s*type: str\\s*\\n\\s*default: \"(?<currentValue>[\\d\\.]+)\""
       ],
       "datasourceTemplate": "custom.virtualbox",
       "depNameTemplate": "virtualbox-role",
