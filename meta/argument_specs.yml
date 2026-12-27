@@ -1,0 +1,66 @@
+---
+argument_specs:
+  main:
+    short_description: Installs VirtualBox Guest Additions on various Linux distributions, FreeBSD, and Windows.
+    options:
+      virtualbox_guest_virtualbox_version:
+        type: str
+        default: "7.2.6"
+        description: Version of the VirtualBox Guest Additions to install.
+
+      virtualbox_guest_install_method:
+        type: str
+        default: "source"
+        choices:
+          - package
+          - source
+        description: >-
+          Method used to install the VirtualBox Guest Additions. "source" installs from the
+          official ISO, "package" installs from the distribution's package manager (ignores
+          virtualbox_guest_virtualbox_version). Automatically forced to "package" on FreeBSD
+          and Alpine, and to "source" on Windows.
+
+      virtualbox_guest_force_install:
+        type: bool
+        default: false
+        description: Force reinstallation of the Guest Additions even if the target version is already installed.
+
+      virtualbox_guest_install_dir:
+        type: path
+        default: "/opt/"
+        description: Base directory the Guest Additions ISO is mounted and installed from.
+
+      virtualbox_guest_mount_path:
+        type: path
+        default: "/mnt/vbox_guest_additions"
+        description: Path the Guest Additions ISO is mounted at during installation.
+
+      virtualbox_guest_installer_path:
+        type: path
+        default: "{{ virtualbox_guest_mount_path }}/{{ virtualbox_guest_installer }}"
+        description: Full path to the Guest Additions installer binary on the mounted ISO.
+
+      virtualbox_guest_reboot:
+        type: bool
+        default: true
+        description: Reboot the host after installing the Guest Additions.
+
+      virtualbox_guest_download_url:
+        type: str
+        default: "https://download.virtualbox.org/virtualbox/{{ virtualbox_guest_virtualbox_version }}/VBoxGuestAdditions_{{ virtualbox_guest_virtualbox_version }}.iso"
+        description: URL used to download the Guest Additions ISO.
+
+      virtualbox_guest_download_path:
+        type: path
+        default: "{{ ansible_env.HOME }}/{{ virtualbox_guest_download_url | basename }}"
+        description: Local path the Guest Additions ISO is downloaded to.
+
+      virtualbox_guest_download_iso_cleanup:
+        type: bool
+        default: true
+        description: Remove the downloaded Guest Additions ISO after installation.
+
+      virtualbox_guest_hypervisor:
+        type: str
+        default: "{{ ansible_virtualization_type | default('unknown') }}"
+        description: Detected hypervisor the host is running under. Used to skip installation on non-VirtualBox hosts.
